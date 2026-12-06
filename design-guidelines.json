@@ -1,0 +1,217 @@
+{
+  "app_name": "MediVault",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "Calm, trustworthy, professional medical records companion designed with iOS precision and teal healing warmth.",
+  "color": {
+    "surface": "#F8FFFE",
+    "onSurface": "#1F2937",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#1F2937",
+    "surfaceTertiary": "#F0FDFA",
+    "onSurfaceTertiary": "#0F766E",
+    "surfaceInverse": "#1F2937",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#0F766E",
+    "brandPrimary": "#0F766E",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#E8FFFA",
+    "onBrandSecondary": "#0F766E",
+    "brandTertiary": "#F0FDFA",
+    "onBrandTertiary": "#0F766E",
+    "success": "#15803D",
+    "onSuccess": "#FFFFFF",
+    "warning": "#F59E0B",
+    "onWarning": "#1F2937",
+    "error": "#DC2626",
+    "onError": "#FFFFFF",
+    "info": "#2563EB",
+    "onInfo": "#FFFFFF",
+    "border": "#D1E5E1",
+    "borderStrong": "#0F766E",
+    "divider": "#E2E8F0",
+    "muted": "#64748B",
+    "onBrand": "#FFFFFF"
+  },
+  "typography": {
+    "displayFontFamily": "Inter",
+    "textFontFamily": "Inter",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Multiples of 8 (8, 16, 24, 32, 48, 64). Touch targets at least 48px.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use subtle glass blur on sticky header backgrounds",
+      "Use frosted glass on bottom tab bar and action sheets"
+    ],
+    "dont's": [
+      "Never blur form inputs or body text",
+      "Avoid heavy blur that affects text contrast"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "S-01 Splash",
+      "purpose": "Logo, MediVault title, tagline and loading spinner, checking auth state.",
+      "states": {
+        "loading": "Active spinner with tagline",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Centered logo and branding with vertical rhythm and smooth fade transition."
+    },
+    {
+      "name": "S-02 Onboarding",
+      "purpose": "Three introductory slides introducing health records features.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Swipeable carousel with pagination dots, Skip button, and Next action button."
+    },
+    {
+      "name": "S-03 Login & Sign-up",
+      "purpose": "User authentication with demo credentials support.",
+      "states": {
+        "loading": "Button spinner and disabled state during auth request",
+        "empty": "N/A",
+        "error": "Inline validation messages and error toast"
+      },
+      "layout": "Scrollable form with email, password with eye toggle, forgot password link, and action buttons."
+    },
+    {
+      "name": "S-04 Dashboard",
+      "purpose": "Main health overview with live counts, quick actions, and recent records.",
+      "states": {
+        "loading": "Skeleton loaders for overview cards",
+        "empty": "No records yet. Tap Upload Record to add your first one.",
+        "error": "Error banner with Retry button"
+      },
+      "layout": "Header with bell and greeting, Health Overview card, Quick Actions grid, Recent Records list."
+    },
+    {
+      "name": "S-05 My Health Profile",
+      "purpose": "Manage personal health details, blood group, allergies, conditions, and emergency contact.",
+      "states": {
+        "loading": "Loading profile details",
+        "empty": "No details added yet",
+        "error": "Failed to load profile message with Retry"
+      },
+      "layout": "Profile card, editable section rows with pickers and tags, Save and Edit buttons."
+    },
+    {
+      "name": "S-06 Emergency Medical ID",
+      "purpose": "View emergency QR code, public preview, and field toggles for first responders.",
+      "states": {
+        "loading": "Generating QR code spinner",
+        "empty": "Missing emergency contact warning",
+        "error": "Failed to generate QR error message"
+      },
+      "layout": "Patient ID card, QR code preview, field toggle switches, Share Emergency ID button."
+    },
+    {
+      "name": "S-07 Add New Record",
+      "purpose": "Upload medical documents with metadata (name, type, date).",
+      "states": {
+        "loading": "Uploading file with progress indicator",
+        "empty": "N/A",
+        "error": "Validation errors under fields and offline failure state"
+      },
+      "layout": "File dropzone picker, document form inputs, sticky Save Record button."
+    },
+    {
+      "name": "S-08 Medical Record Detail",
+      "purpose": "View document details, download, share, edit or delete.",
+      "states": {
+        "loading": "Loading record details",
+        "empty": "This record could not be found",
+        "error": "Error loading record"
+      },
+      "layout": "Preview card, metadata rows, action buttons for Share, Download, Edit, and Delete."
+    },
+    {
+      "name": "S-09 Search Records",
+      "purpose": "Search and filter medical records by query, type, and date.",
+      "states": {
+        "loading": "Searching records",
+        "empty": "No results found matching your query",
+        "error": "Search error message"
+      },
+      "layout": "Search input bar, filter chips, list of matching records."
+    },
+    {
+      "name": "S-11 Status (Success / Failed)",
+      "purpose": "Confirm successful upload or handle offline/network errors with retry.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "Failed state with reason card, Retry, and Help link"
+      },
+      "layout": "Centered status card with icon, message summary, and primary action buttons."
+    },
+    {
+      "name": "S-12 Settings & Privacy",
+      "purpose": "App settings, privacy policy, logout, and data deletion request.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "List of settings items, Simulate offline toggle, Logout and Deletion buttons."
+    },
+    {
+      "name": "S-14 Help & About",
+      "purpose": "Getting started steps, FAQ accordion, and contact support.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Getting started guide, expandable FAQ items, Contact support button, app version."
+    }
+  ],
+  "images": {
+    "logo": {
+      "url": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80",
+      "alt": "MediVault medical health shield logo"
+    }
+  },
+  "instructions_to_main_agent": "Build MediVault with React Native / Expo router matching Figma specs and design tokens. Ensure all 14 screens and API routes are fully functional. Implement strict offline banner handling, simulation switch, QR regeneration, secure auth with demo login (demo@medivault.app / Demo@1234), and all confirmation dialogs, toasts, and validation rules."
+}
