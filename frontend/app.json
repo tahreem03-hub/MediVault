@@ -42,10 +42,6 @@
     ],
     "experiments": {
       "typedRoutes": true
-    },
-    "extra": {
-      "backendUrl": "",
-      "publicAppUrl": ""
     }
   }
 }
